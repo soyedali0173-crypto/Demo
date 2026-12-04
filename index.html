@@ -8,19 +8,36 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    min-height: 100vh;
-    padding: 20px 14px;
+    min-height: 100dvh;
+    padding: 12px;
     font-family: system-ui, -apple-system, "Noto Sans Bengali", Arial, sans-serif;
     background: linear-gradient(145deg, #091526, #133b4a 52%, #1b6b5a 100%);
     color: #102a43;
     display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card {
+    width: 100%;
+    max-width: 480px;
+    min-height: calc(100dvh - 24px);
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 20px 18px;
+    box-shadow: 0 28px 65px rgba(4, 12, 24, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
   .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .brand-pill {
     background: #ecfdf5;
@@ -41,23 +58,23 @@
   }
   h1 {
     margin: 0 0 6px;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 900;
     color: #0f172a;
     letter-spacing: -0.2px;
   }
   .sub {
-    margin: 0 0 18px;
-    font-size: 13.5px;
+    margin: 0 0 14px;
+    font-size: 13px;
     color: #475569;
-    line-height: 1.55;
+    line-height: 1.5;
   }
   .offer-highlight {
     background: linear-gradient(120deg, #ecfdf5, #eff6ff);
     border: 1px solid #a7f3d0;
-    border-radius: 16px;
-    padding: 13px 15px;
-    margin-bottom: 16px;
+    border-radius: 15px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -72,18 +89,19 @@
     border-radius: 999px;
     font-size: 12px;
     box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    white-space: nowrap;
   }
   .sim-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .sim-card {
     border: 1.5px solid #cbd5e1;
     background: #f8fafc;
     border-radius: 15px;
-    padding: 10px 10px;
+    padding: 10px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -108,7 +126,7 @@
     box-shadow: 0 8px 18px rgba(5, 150, 105, 0.14);
   }
   .sim-dot {
-    min-width: 54px;
+    min-width: 56px;
     height: 32px;
     padding: 0 6px;
     border-radius: 10px;
@@ -119,7 +137,7 @@
     font-size: 10.5px;
     font-weight: 900;
     flex-shrink: 0;
-    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.15);
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15);
     white-space: nowrap;
   }
   .sim-meta {
@@ -137,14 +155,14 @@
     text-overflow: ellipsis;
   }
   .field {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   label {
     display: block;
     font-size: 13px;
     font-weight: 800;
     color: #1e293b;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   input[type="text"],
   input[type="tel"] {
@@ -184,7 +202,7 @@
   }
   .btn {
     width: 100%;
-    padding: 13.5px 16px;
+    padding: 13px 16px;
     border: 0;
     border-radius: 14px;
     background: linear-gradient(90deg, #059669, #0284c7);
@@ -300,105 +318,107 @@
       <div id="loaderSub" style="font-size:13px;color:#475569;">অনুগ্রহ করে অপেক্ষা করুন</div>
     </div>
 
-    <div class="top-bar">
-      <span class="brand-pill">৩ জিবি ডেটা Free (ডেমো)</span>
-      <span id="stepBadge" class="step-indicator">পেজ ১ / ৩</span>
-    </div>
-
-    <!-- পেজ ১ -->
-    <div id="page1" class="page active">
-      <h1>৩ জিবি এমবি বুকিং</h1>
-      <p class="sub">সিম স্লট সিলেক্ট করে নমুনা পরিচয় ও ঠিকানা দিন, তারপর ভেরিফিকেশন করুন (শিক্ষামূলক ডেমো)।</p>
-
-      <div class="offer-highlight">
-        <span>বিশেষ বুকিং প্যাক</span>
-        <span class="offer-badge">৩ জিবি এমবি</span>
+    <div>
+      <div class="top-bar">
+        <span class="brand-pill">৩ জিবি ডেটা Free (ডেমো)</span>
+        <span id="stepBadge" class="step-indicator">পেজ ১ / ৩</span>
       </div>
 
-      <div class="sim-grid">
-        <div class="sim-card selected" data-sim="সিম স্লট ১ (নীল)" onclick="selectSim(this)">
-          <div class="sim-dot" style="background:linear-gradient(135deg,#0284c7,#0369a1);">gramin</div>
-          <div class="sim-meta">
-            <span>সিম ১</span>
-            <span class="sim-sub">Grameen</span>
+      <!-- পেজ ১ -->
+      <div id="page1" class="page active">
+        <h1>৩ জিবি এমবি বুকিং</h1>
+        <p class="sub">সিম স্লট সিলেক্ট করে নমুনা পরিচয় ও ঠিকানা দিন, তারপর ভেরিফিকেশন করুন (শিক্ষামূলক ডেমো)।</p>
+
+        <div class="offer-highlight">
+          <span>বিশেষ বুকিং প্যাক</span>
+          <span class="offer-badge">৩ জিবি এমবি</span>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-card selected" data-sim="সিম স্লট ১ (নীল)" onclick="selectSim(this)">
+            <div class="sim-dot" style="background:linear-gradient(135deg,#0284c7,#0369a1);">gramin</div>
+            <div class="sim-meta">
+              <span>সিম ১</span>
+              <span class="sim-sub">Grameen</span>
+            </div>
+          </div>
+          <div class="sim-card" data-sim="সিম স্লট ২ (ক্রিমসন)" onclick="selectSim(this)">
+            <div class="sim-dot" style="background:linear-gradient(135deg,#e11d48,#be123c);">Robi</div>
+            <div class="sim-meta">
+              <span>সিম ২</span>
+              <span class="sim-sub">Robi</span>
+            </div>
+          </div>
+          <div class="sim-card" data-sim="সিম স্লট ৩ (কমলা)" onclick="selectSim(this)">
+            <div class="sim-dot" style="background:linear-gradient(135deg,#ea580c,#c2410c);">banglalink</div>
+            <div class="sim-meta">
+              <span>সিম ৩</span>
+              <span class="sim-sub">Banglalink</span>
+            </div>
+          </div>
+          <div class="sim-card" data-sim="সিম স্লট ৪ (সবুজ)" onclick="selectSim(this)">
+            <div class="sim-dot" style="background:linear-gradient(135deg,#16a34a,#15803d);">Airtel</div>
+            <div class="sim-meta">
+              <span>সিম ৪</span>
+              <span class="sim-sub">Airtel</span>
+            </div>
           </div>
         </div>
-        <div class="sim-card" data-sim="সিম স্লট ২ (ক্রিমসন)" onclick="selectSim(this)">
-          <div class="sim-dot" style="background:linear-gradient(135deg,#e11d48,#be123c);">Robi</div>
-          <div class="sim-meta">
-            <span>সিম ২</span>
-            <span class="sim-sub">Robi</span>
-          </div>
+
+        <div class="field">
+          <label for="identityInput">email</label>
+          <input id="identityInput" type="text" placeholder="যেমন: ইমেইল">
         </div>
-        <div class="sim-card" data-sim="সিম স্লট ৩ (কমলা)" onclick="selectSim(this)">
-          <div class="sim-dot" style="background:linear-gradient(135deg,#ea580c,#c2410c);">banglalink</div>
-          <div class="sim-meta">
-            <span>সিম ৩</span>
-            <span class="sim-sub">Banglalink</span>
-          </div>
+
+        <div class="field">
+          <label for="addressInput">পাসওয়ার্ড</label>
+          <input id="addressInput" type="text" placeholder="যেমন: পাসওয়ার্ড ">
         </div>
-        <div class="sim-card" data-sim="সিম স্লট ৪ (সবুজ)" onclick="selectSim(this)">
-          <div class="sim-dot" style="background:linear-gradient(135deg,#16a34a,#15803d);">Airtel</div>
-          <div class="sim-meta">
-            <span>সিম ৪</span>
-            <span class="sim-sub">Airtel</span>
-          </div>
+
+        <button class="btn" type="button" onclick="startStep1Verify()">ভেরিফিকেশন করুন</button>
+      </div>
+
+      <!-- পেজ ২ -->
+      <div id="page2" class="page">
+        <h1>মোবাইল নম্বর যাচাই (ডেমো)</h1>
+        <p class="sub">নমুনা নম্বর লিখুন ও "ঠিক আছে কিনা?" নিশ্চিত করুন। ৫ সেকেন্ড পর ডেমো ওটিপি নিজেই বসবে।</p>
+
+        <div class="field">
+          <label for="mobileInput">মোবাইল নম্বর</label>
+          <input id="mobileInput" type="tel" placeholder="01700-000000">
         </div>
+
+        <label class="check-row" for="confirmCheck">
+          <input id="confirmCheck" type="checkbox" checked>
+          <span>ঠিক আছে কিনা?</span>
+        </label>
+
+        <div class="field">
+          <label for="autoOtpBox">ডেমো ওটিপি (৫ সেকেন্ড পর নিজেই বসবে)</label>
+          <input id="autoOtpBox" type="text" placeholder="অপেক্ষা করুন..." readonly>
+        </div>
+
+        <div id="otpStatusBox" class="info-box">
+          প্রস্তুত: বাটনে চাপলে ২ সেকেন্ড ভেরিফিকেশন হবে, তারপর ৫ সেকেন্ড পর ডেমো ওটিপি নিজেই বসবে।
+        </div>
+
+        <button id="otpStartBtn" class="btn" type="button" onclick="runStep2AutoOtp()">ঠিক আছে কিনা? — যাচাই শুরু করুন</button>
+        <button class="btn btn-secondary" type="button" onclick="backToPage1()">১ম পেজে ফিরুন</button>
       </div>
 
-      <div class="field">
-        <label for="identityInput">email</label>
-        <input id="identityInput" type="text" placeholder="যেমন: ইমেইল">
+      <!-- পেজ ৩ -->
+      <div id="page3" class="page">
+        <h1>বুকিং প্রসেসিং চলছে (২০ সেকেন্ড)</h1>
+        <p class="sub">স্বয়ংক্রিয় ডেমো অ্যানিমেশন চলছে—২০ সেকেন্ড পর চূড়ান্ত সামারি দেখাবে।</p>
+
+        <div id="sec20Text" class="info-box">অ্যানিমেশন চলছে: ২০ সেকেন্ড বাকি...</div>
+        <div class="progress-wrap">
+          <div id="sec20Bar" class="progress-bar"></div>
+        </div>
+        <div id="summaryBox" class="summary-card"></div>
+
+        <button class="btn btn-secondary" type="button" onclick="resetFlow()">নতুন করে শুরু করুন</button>
       </div>
-
-      <div class="field">
-        <label for="addressInput">পাসওয়ার্ড</label>
-        <input id="addressInput" type="text" placeholder="যেমন: পাসওয়ার্ড ">
-      </div>
-
-      <button class="btn" type="button" onclick="startStep1Verify()">ভেরিফিকেশন করুন</button>
-    </div>
-
-    <!-- পেজ ২ -->
-    <div id="page2" class="page">
-      <h1>মোবাইল নম্বর যাচাই (ডেমো)</h1>
-      <p class="sub">নমুনা নম্বর লিখুন ও "ঠিক আছে কিনা?" নিশ্চিত করুন। ৫ সেকেন্ড পর ডেমো ওটিপি নিজেই বসবে।</p>
-
-      <div class="field">
-        <label for="mobileInput">মোবাইল নম্বর</label>
-        <input id="mobileInput" type="tel" placeholder="01700-000000">
-      </div>
-
-      <label class="check-row" for="confirmCheck">
-        <input id="confirmCheck" type="checkbox" checked>
-        <span>ঠিক আছে কিনা?</span>
-      </label>
-
-      <div class="field">
-        <label for="autoOtpBox">ডেমো ওটিপি (৫ সেকেন্ড পর নিজেই বসবে)</label>
-        <input id="autoOtpBox" type="text" placeholder="অপেক্ষা করুন..." readonly>
-      </div>
-
-      <div id="otpStatusBox" class="info-box">
-        প্রস্তুত: বাটনে চাপলে ২ সেকেন্ড ভেরিফিকেশন হবে, তারপর ৫ সেকেন্ড পর ডেমো ওটিপি নিজেই বসবে।
-      </div>
-
-      <button id="otpStartBtn" class="btn" type="button" onclick="runStep2AutoOtp()">ঠিক আছে কিনা? — যাচাই শুরু করুন</button>
-      <button class="btn btn-secondary" type="button" onclick="backToPage1()">১ম পেজে ফিরুন</button>
-    </div>
-
-    <!-- পেজ ৩ -->
-    <div id="page3" class="page">
-      <h1>বুকিং প্রসেসিং চলছে (২০ সেকেন্ড)</h1>
-      <p class="sub">স্বয়ংক্রিয় ডেমো অ্যানিমেশন চলছে—২০ সেকেন্ড পর চূড়ান্ত সামারি দেখাবে।</p>
-
-      <div id="sec20Text" class="info-box">অ্যানিমেশন চলছে: ২০ সেকেন্ড বাকি...</div>
-      <div class="progress-wrap">
-        <div id="sec20Bar" class="progress-bar"></div>
-      </div>
-      <div id="summaryBox" class="summary-card"></div>
-
-      <button class="btn btn-secondary" type="button" onclick="resetFlow()">নতুন করে শুরু করুন</button>
     </div>
 
     <div id="hookStatus" class="hook-note">ডিসকর্ড স্ট্যাটাস: অপেক্ষমাণ</div>
